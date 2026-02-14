@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>رسالة خاصة لغزل ❤️</title>
+    <style>
+        * { box-sizing: border-box; touch-action: manipulation; }
+        
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(to bottom, #fff0f3, #ffccd5);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        .container {
+            padding: 35px 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.25);
+            width: 90%;
+            max-width: 380px;
+            margin: 20px auto;
+        }
+
+        .welcome-text {
+            color: #c9184a;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        #lockScreen input {
+            padding: 15px;
+            width: 85%;
+            border-radius: 15px;
+            border: 2px solid #ffb3c1;
+            text-align: center;
+            font-size: 18px;
+            margin: 20px 0;
+            outline: none;
+        }
+
+        .gif-display {
+            width: 100%;
+            max-width: 250px;
+            border-radius: 20px;
+            margin: 15px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .poem-text {
+            color: #444;
+            font-size: 16px;
+            line-height: 2;
+            margin-top: 20px;
+            white-space: pre-line;
+            background: #fff5f7;
+            padding: 20px;
+            border-radius: 20px;
+            border-right: 5px solid #ff4d6d;
+            text-align: center;
+        }
+
+        .name-style {
+            display: block;
+            font-size: 28px;
+            color: #c9184a;
+            margin: 15px 0;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(255, 77, 109, 0.2);
+        }
+
+        .buttons-wrapper {
+            position: relative;
+            height: 140px; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            width: 100%;
+            max-width: 220px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(255, 77, 109, 0.2);
+        }
+
+        .btn-main { background-color: #ff4d6d; color: white; }
+
+        #noBtn {
+            background-color: #f8f9fa;
+            color: #888;
+            position: absolute;
+            top: 75px; 
+            transition: all 0.2s ease;
+        }
+
+        .hidden { display: none; }
+        .fade-in { animation: fadeIn 0.8s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <div id="musicPlayer" style="display:none;"></div>
+
+    <div class="container fade-in" id="lockScreen">
+        <img src="https://media.giphy.com/media/sNaBNHusmmndIdzAFw/giphy.gif" class="gif-display" alt="Valentine GIF">
+        <span class="welcome-text">أهلاً وسهلاً بكِ يا</span>
+        <span class="name-style"> 💖 غـَـــزَلْ القـَلـبْ 💖 </span>
+        <p style="color: #666; margin-top: 10px;">أدخلي كلمة السر لفتح الرسالة ✨</p>
+        <input type="password" id="passInput" placeholder="كلمة السر...">
+        <button class="btn-main" onclick="unlock()">فتح 🔓</button>
+    </div>
+
+    <div class="container hidden fade-in" id="mainCard">
+        <img src="https://media.giphy.com/media/OvpDkvslMuDdw59me5/giphy.gif" class="gif-display" alt="Bubu Dudu Hug">
+        <h1 id="questionText" style="color: #444; font-size: 20px;">
+            بما أنكِ هنا يا <span class="name-style">✨ غـزل ✨</span>.. هل تقبلين أن تكوني الفالنتين الخاص بي؟ ❤️
+        </h1>
+        <div class="buttons-wrapper">
+            <button id="yesBtn" class="btn-main" onclick="showLove()">نعم! 😍</button>
+            <button id="noBtn">لأ 😢</button>
+        </div>
+    </div>
+
+    <div class="container hidden fade-in" id="successCard">
+        <h1>يا أجمل <span style="color: #c9184a;">غـزل</span> في الدنيا! ❤️</h1>
+        
+        <img src="https://media.giphy.com/media/kCqhMzivjgI4kFMuhF/giphy.gif" class="gif-display" alt="Bubu Dudu Love Heart">
+
+        <p style="color: #ff4d6d; font-weight: bold;">استمعي للأغنية 🎶</p>
+        
+        <div class="poem-text">
+            يا جمـيلة فبراير 
+            ياملكة كُل الشُهـور.
+
+            في بحرَ عيّنيكِ هامت كُلُّ أشواقي
+            يارّبة الحُسن هل تنوينَ إغراقِي؟
+
+            ما كنت أؤمن بالعيون وفعلها
+            حتى دهتني في الهوى عيناكِ
+
+            عيناكِ بحرٌ تاهت به سفني
+            أعينين متلألئةٌ تهزمُ ثباتي!
+        </div>
+        <p style="margin-top: 20px; color: #c9184a; font-weight: bold;">أحبكِ دائماً وأبداً ❤️</p>
+    </div>
+
+    <script>
+        function unlock() {
+            const pass = document.getElementById('passInput').value;
+            if (pass === "2000") {
+                document.getElementById('lockScreen').classList.add('hidden');
+                document.getElementById('mainCard').classList.remove('hidden');
+            } else {
+                alert("كلمة السر خطأ! حاول مجدداً ❌");
+            }
+        }
+
+        const noBtn = document.getElementById('noBtn');
+        const moveButton = () => {
+            const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = Math.max(10, Math.floor(Math.random() * maxX)) + 'px';
+            noBtn.style.top = Math.max(10, Math.floor(Math.random() * maxY)) + 'px';
+        };
+
+        noBtn.addEventListener('click', moveButton);
+        noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); moveButton(); });
+
+        function showLove() {
+            document.getElementById('mainCard').classList.add('hidden');
+            document.getElementById('successCard').classList.remove('hidden');
+            document.body.style.overflowY = "auto";
+            document.body.style.alignItems = "flex-start";
+
+            const musicDiv = document.getElementById('musicPlayer');
+            musicDiv.innerHTML = `<iframe width="0" height="0" src="https://www.youtube.com/embed/MhjAQbez9iE?autoplay=1" frameborder="0" allow="autoplay"></iframe>`;
+        }
+    </script>
+</body>
+</html>
